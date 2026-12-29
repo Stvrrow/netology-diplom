@@ -1,0 +1,30 @@
+---
+- name: Дождаться доступности SSH
+  ansible.builtin.wait_for_connection:
+    timeout: 300
+
+- name: Дождаться завершения cloud-init
+  ansible.builtin.command: cloud-init status --wait
+  changed_when: false
+
+- name: Установить зависимости
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - iptables
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Создать каталог конфигурации K3s
+  ansible.builtin.file:
+    path: /etc/rancher/k3s
+    state: directory
+    mode: '0755'
+
+- name: Скачать установщик K3s
+  ansible.builtin.get_url:
+    url: https://get.k3s.io
+    dest: /tmp/install-k3s.sh
+    mode: '0700'

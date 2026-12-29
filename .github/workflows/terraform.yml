@@ -1,0 +1,45 @@
+name: Terraform
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform
+  cancel-in-progress: false
+
+jobs:
+  terraform:
+    runs-on: [self-hosted, linux, x64]
+    env:
+      TF_IN_AUTOMATION: 'true'
+      TF_INPUT: 'false'
+      DIPLOM_LOCAL_DIR: /home/strelnikovam/vscode/netology/netology-diplom
+      YC_SERVICE_ACCOUNT_KEY_FILE: /home/strelnikovam/vscode/netology/15-cloud-01-network/.local/authorized_key.json
+    defaults:
+      run:
+        shell: bash
+        working-directory: terraform
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Terraform init, plan and apply
+        run: |
+          AWS_ACCESS_KEY_ID="$(terraform -chdir="$DIPLOM_LOCAL_DIR/bootstrap" output -raw access_key)"
+          AWS_SECRET_ACCESS_KEY="$(terraform -chdir="$DIPLOM_LOCAL_DIR/bootstrap" output -raw secret_key)"
+          export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+          echo "::add-mask::$AWS_ACCESS_KEY_ID"
+          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          DIPLOM_STATE_BUCKET="$(terraform -chdir="$DIPLOM_LOCAL_DIR/bootstrap" output -raw state_bucket)"
+
+          terraform init -no-color -backend-config="bucket=$DIPLOM_STATE_BUCKET"
+          terraform plan -no-color -var-file="$DIPLOM_LOCAL_DIR/terraform/terraform.tfvars" -out="$RUNNER_TEMP/terraform.tfplan"
+          terraform apply -no-color "$RUNNER_TEMP/terraform.tfplan"
+          cp hosts.ini "$DIPLOM_LOCAL_DIR/terraform/hosts.ini"

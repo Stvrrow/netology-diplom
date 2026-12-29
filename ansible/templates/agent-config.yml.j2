@@ -1,0 +1,5 @@
+server: https://{{ hostvars[groups['control'][0]].ip }}:6443
+token: {{ hostvars[groups['control'][0]].k3s_token.content | b64decode | trim | to_json }}
+node-name: {{ inventory_hostname }}
+node-ip: {{ ip }}
+flannel-iface: eth0

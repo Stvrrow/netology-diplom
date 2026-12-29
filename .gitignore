@@ -1,0 +1,12 @@
+.local/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.tfbackend
+authorized_key.json
+hosts.ini
+/REPORT.md
+/img/

@@ -1,0 +1,16 @@
+[control]
+%{ for name, vm in control ~}
+${vm.name} ansible_host=${vm.network_interface[0].nat_ip_address} ip=${vm.network_interface[0].ip_address}
+%{ endfor ~}
+
+[workers]
+%{ for name, vm in workers ~}
+${vm.name} ansible_host=${vm.network_interface[0].ip_address} ip=${vm.network_interface[0].ip_address}
+%{ endfor ~}
+
+[workers:vars]
+ansible_ssh_common_args='-o ProxyJump=${ssh_user}@${jump_host}'
+
+[all:vars]
+ansible_user=${ssh_user}
+ansible_ssh_private_key_file=${ssh_private_key_path}

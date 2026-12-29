@@ -1,0 +1,10 @@
+node-name: {{ inventory_hostname }}
+node-ip: {{ ip }}
+advertise-address: {{ ip }}
+tls-san:
+  - {{ ansible_host }}
+flannel-iface: eth0
+node-taint:
+  - node-role.kubernetes.io/control-plane:NoSchedule
+disable:
+  - servicelb

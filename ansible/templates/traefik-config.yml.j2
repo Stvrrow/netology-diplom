@@ -1,0 +1,8 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |
+{{ lookup('file', playbook_dir ~ '/../kubernetes/traefik-values.yml') | indent(4, true) }}
