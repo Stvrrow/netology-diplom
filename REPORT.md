@@ -1,16 +1,40 @@
-# Дипломный практикум в Yandex.Cloud
+# Дипломный практикум в Yandex.Cloud - Стрельников Александр
 
-Стрельников Александр
+## Цели:
 
-Задание: https://github.com/netology-code/devops-diplom-yandexcloud
+1. Подготовить облачную инфраструктуру на базе облачного провайдера Яндекс.Облако.
+2. Запустить и сконфигурировать Kubernetes кластер.
+3. Установить и настроить систему мониторинга.
+4. Настроить и автоматизировать сборку тестового приложения с использованием Docker-контейнеров.
+5. Настроить CI для автоматической сборки и тестирования.
+6. Настроить CD для автоматического развёртывания приложения.
+
+## Результаты:
+
+1. Конфигурации Terraform: [основная инфраструктура](https://github.com/Stvrrow/netology-diplom/tree/main/terraform) и [bootstrap](https://github.com/Stvrrow/netology-diplom/tree/main/bootstrap). Создание ресурсов описано в Terraform, state основной инфраструктуры хранится в S3.
+2. Terraform pipeline: [успешный запуск GitHub Actions](https://github.com/Stvrrow/netology-diplom/actions/runs/52791158429) и [скриншот](img/11-terraform-pipeline.jpg).
+3. [Ansible-плейбук и шаблоны для установки Kubernetes](https://github.com/Stvrrow/netology-diplom/tree/main/ansible).
+4. [Репозиторий приложения с Dockerfile](https://github.com/Stvrrow/netology-diplom-app). Образ: `cr.yandex/crpgghcl2qvfu775cepo/netology-diplom-app:v1.0.1`.
+5. [Конфигурационные файлы Kubernetes](https://github.com/Stvrrow/netology-diplom/tree/main/kubernetes).
+6. [Тестовое приложение](http://51.250.12.242/) и [Grafana](http://51.250.12.242/grafana/). Данные доступа к Grafana передам преподавателю отдельно.
+7. Оба репозитория размещены на GitHub.
 
 ## Создание облачной инфраструктуры
 
-Подготовил конфигурацию Terraform. Использовал существующие облако, каталог и сервисную УЗ.
+Подготовил конфигурацию Terraform. Использовал существующие облако и каталог.
 
 ![Облако и каталог](img/01-cloud-folder.png)
 
-В [bootstrap](bootstrap/) описал создание бакета для state, Container Registry и назначение прав сервисному аккаунту.
+В [bootstrap](bootstrap/) описал сервисную УЗ, создание бакета для state, Container Registry и назначение прав сервисной УЗ.
+
+Существующую сервисную УЗ импортировал в state bootstrap:
+
+```text
+$ terraform import yandex_iam_service_account.terraform ajeajnsgvtn9tq2mvu5k
+Import successful!
+```
+
+После импорта план bootstrap не предлагает изменений.
 
 Создал бакет netology-state-bucket. Подключил основную конфигурацию к S3 backend, для блокировки state использовал use_lockfile.
 

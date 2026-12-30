@@ -10,12 +10,6 @@ variable "folder_id" {
   description = "ID каталога"
 }
 
-variable "terraform_service_account_id" {
-  type        = string
-  default     = "ajeajnsgvtn9tq2mvu5k"
-  description = "ID сервисного аккаунта"
-}
-
 variable "project_name" {
   type        = string
   default     = "netology"

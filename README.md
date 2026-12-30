@@ -8,7 +8,7 @@
 
 ### Структура проекта
 
-[bootstrap/](bootstrap/) — бакет Terraform state, Container Registry и права сервисной УЗ.
+[bootstrap/](bootstrap/) — сервисная УЗ, её права, бакет Terraform state и Container Registry.
 
 [terraform/](terraform/) — сеть, подсети, NAT-шлюз, группа безопасности, виртуальные машины и генерация inventory.
 
