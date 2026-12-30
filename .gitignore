@@ -8,5 +8,4 @@
 *.tfbackend
 authorized_key.json
 hosts.ini
-/REPORT.md
 /img/

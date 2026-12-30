@@ -17,7 +17,7 @@ spec:
         - name: yandex-registry
       containers:
         - name: nginx
-          image: cr.yandex/crpgghcl2qvfu775cepo/netology-diplom-app:v1.0.0
+          image: cr.yandex/crpgghcl2qvfu775cepo/netology-diplom-app:v1.0.1
           ports:
             - name: http
               containerPort: 80

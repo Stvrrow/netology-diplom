@@ -8,7 +8,7 @@
 
 ### Структура проекта
 
-[bootstrap/](bootstrap/) — бакет Terraform state, Container Registry и права сервисного аккаунта terra.
+[bootstrap/](bootstrap/) — бакет Terraform state, Container Registry и права сервисной УЗ.
 
 [terraform/](terraform/) — сеть, подсети, NAT-шлюз, группа безопасности, виртуальные машины и генерация inventory.
 
@@ -20,7 +20,7 @@
 
 ### Архитектура
 
-Кластер состоит из одной master-ноды и двух worker-нод в разных зонах доступности. Публичный IP назначен master-ноде, worker-ноды используют внутренние адреса и выходят в интернет через NAT-шлюз. SSH-подключение к worker-нодам выполняется через control.
+Кластер состоит из одной master-ноды и двух worker-нод в разных зонах доступности. Публичный IP назначен master-ноде, worker-ноды используют внутренние адреса и выходят в интернет через NAT-шлюз. SSH-подключение к worker-нодам выполняется через master-ноду.
 
 Traefik принимает HTTP-трафик на порту 80: приложение доступно по пути /, Grafana — по /grafana/. Мониторинг развёрнут через kube-prometheus-stack и включает Prometheus, Grafana, Alertmanager, node-exporter и kube-state-metrics.
 
@@ -28,8 +28,10 @@ Traefik принимает HTTP-трафик на порту 80: приложе�
 
 Исходники nginx-приложения и Dockerfile находятся в отдельном репозитории [netology-diplom-app](https://github.com/Stvrrow/netology-diplom-app).
 
-Образ приложения: cr.yandex/crpgghcl2qvfu775cepo/netology-diplom-app:v1.0.0.
+Образ приложения: cr.yandex/crpgghcl2qvfu775cepo/netology-diplom-app:v1.0.1.
 
 ### Terraform pipeline
 
-Подготовлен [workflow](.github/workflows/terraform.yml), описывающий автоматические init, plan и apply при коммите в main. Ключ сервисного аккаунта, креды для S3 и tfvars читаются с локальной машины, на которой запускается runner.
+Настроен [workflow](.github/workflows/terraform.yml), выполняющий автоматические init, plan и apply при коммите в main. Ключ сервисного аккаунта, креды для S3 и tfvars читаются с локальной машины, на которой запускается runner. [Первый запуск](https://github.com/Stvrrow/netology-diplom/actions/runs/52613629452) завершился успешно.
+
+В репозитории приложения настроен [workflow](https://github.com/Stvrrow/netology-diplom-app/blob/main/.github/workflows/application.yml) сборки и публикации образа при коммите, а также деплоя в Kubernetes при создании Git-тега. Сборка по коммиту и деплой по тегу v1.0.1 проверены.
